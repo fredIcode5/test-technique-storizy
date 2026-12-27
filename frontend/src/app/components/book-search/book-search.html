@@ -1,0 +1,42 @@
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5">Rechercher et supprimer</h2>
+
+    <div class="d-grid gap-2 mb-3">
+      <button class="btn btn-outline-success" (click)="all.emit()">Tous les livres</button>
+      <button class="btn btn-outline-success" (click)="latest.emit()">Dernier livre ajouté</button>
+      <button class="btn btn-outline-secondary" (click)="testError.emit()">Tester une erreur 404</button>
+    </div>
+
+    <label class="form-label" for="searchId">Id du livre</label>
+    <div class="input-group mb-3">
+      <input class="form-control" id="searchId" [(ngModel)]="id" />
+      <button class="btn btn-success" [disabled]="!id().trim()" (click)="byId.emit(id().trim())">
+        Chercher
+      </button>
+    </div>
+
+    <label class="form-label" for="searchAuthor">Auteur (nom exact)</label>
+    <input class="form-control mb-3" id="searchAuthor" [(ngModel)]="author" />
+
+    <label class="form-label" for="searchDate">Ajouté à partir du</label>
+    <input class="form-control mb-3" id="searchDate" type="date" [(ngModel)]="date" />
+
+    <div class="d-grid gap-2">
+      <button
+        class="btn btn-success"
+        [disabled]="!author().trim() || !date()"
+        (click)="searchByAuthor()"
+      >
+        Chercher par auteur et date
+      </button>
+      <button
+        class="btn btn-dark"
+        [disabled]="!author().trim()"
+        (click)="deleteAuthor.emit(author().trim())"
+      >
+        Supprimer les livres de l'auteur
+      </button>
+    </div>
+  </div>
+</div>

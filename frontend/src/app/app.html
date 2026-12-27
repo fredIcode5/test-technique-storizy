@@ -1,0 +1,36 @@
+<nav class="navbar navbar-dark bg-black mb-4">
+  <div class="container-fluid px-3">
+    <span class="navbar-brand">Test technique Storyzy</span>
+  </div>
+</nav>
+
+<main class="container-fluid px-4">
+  @if (errorMessage()) {
+    <div class="alert alert-dark" role="alert">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="alert alert-success" role="status">{{ successMessage() }}</div>
+  }
+
+  <div class="row">
+    <!-- Colonne de gauche : les deux formulaires -->
+    <div class="col-lg-4">
+      <app-book-form [book]="currentBook()" (save)="saveBook($event)" (cancel)="resetForm()" />
+      <app-book-search
+        (all)="loadAllBooks()"
+        (latest)="searchLatest()"
+        (byId)="searchById($event)"
+        (byAuthor)="searchByAuthor($event)"
+        (deleteAuthor)="deleteByAuthor($event)"
+        (testError)="testError404()"
+      />
+    </div>
+
+    <!-- Colonne de droite : le tableau -->
+    <div class="col-lg-8">
+      <app-book-table [books]="displayedBooks()" (edit)="editBook($event)" />
+    </div>
+  </div>
+
+  <app-book-chart [books]="allBooks()" />
+</main>

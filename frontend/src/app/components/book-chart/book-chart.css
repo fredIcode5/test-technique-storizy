@@ -1,0 +1,5 @@
+/* amCharts a besoin d'une hauteur fixe */
+.chart {
+  width: 100%;
+  height: 400px;
+}

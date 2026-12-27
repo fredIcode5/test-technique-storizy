@@ -1,0 +1,19 @@
+body {
+  background-color: #e9ecef;
+}
+
+/* Tableau Angular Material : fond blanc, texte noir et même police que Bootstrap */
+html {
+  --mat-sys-surface: white;
+  --mat-sys-on-surface: black;
+  --mat-sys-outline: #ced4da;
+  --mat-sys-body-medium-font: var(--bs-body-font-family);
+  --mat-sys-body-small-font: var(--bs-body-font-family);
+  --mat-sys-title-small-font: var(--bs-body-font-family);
+}
+
+/* Contour vert (au lieu de bleu) quand on clique dans un champ */
+.form-control:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem #19875440;
+}
